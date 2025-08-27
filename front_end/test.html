@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Image Transcription Test</title>
+        <link rel="stylesheet" href="test.css">
+        <script type="module">
+            import { test_connection, transcribe_image } from 'test.js';
+        </script>
+   </head>
+<body>
+    <div class="container">
+        <h1>🖼️ Image Transcription Tool</h1>
+        <div class="upload-section">
+            <!-- 
+            Section dedicated to image uploading -->
+            <h3>Select an Image</h3>
+            <!--
+            Subheading for the upload section -->
+            <input type="file" id="imageFile" accept="image/*">
+            <!--
+            File input that accepts any image format, with ID for JavaScript targeting -->
+            <div id="imagePreview"></div>
+        </div>
+
+        <div>
+            <!-- Section for custom prompt input -->
+            <label for="customPrompt">Custom Prompt (optional):</label>
+            <!-- Label for the textarea element -->
+            <textarea id="customPrompt" class="custom-prompt" rows="3" placeholder="Extract all text from this image accurately">
+                Extract all text from this image accurately
+            </textarea>
+            <!-- Textarea for custom prompts with default text and placeholder -->
+        </div>
+
+        <!-- Centered container for buttons -->
+        <div style="text-align: center;">
+            <!-- 
+            Button to trigger the transcription process with an emoji -->
+            <button id="transcribeBtn" onclick="transcribe_image()">🔍 Transcribe Image</button>
+           <!--
+             Button to test connection to the backend server with an emoji -->
+            <button onclick="test_connection()">🔗 Test Server Connection</button>
+
+        </div>
+        <!-- Div to display status messages (success, error, info) -->
+        <div id="status"></div>
+        <!-- Div to display the transcription results -->
+        <div id="results"></div>
+    </div>
+
+</body>
+</html>

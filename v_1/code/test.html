@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Transcription Tool</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin: 0;
+        }
+
+        .content-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .upload-section {
+            flex: 1;
+            min-width: 300px;
+            padding: 25px;
+            border-right: 1px solid #eee;
+        }
+
+        .upload-section h3 {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            transition: border-color 0.3s;
+        }
+
+        input[type="file"]:hover {
+            border-color: #6e8efb;
+        }
+
+        #imagePreview {
+            width: 100%;
+            min-height: 250px;
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background-color: #f9f9f9;
+        }
+
+        #imagePreview img {
+            max-width: 100%;
+            max-height: 300px;
+            display: none;
+        }
+
+        .content {
+            flex: 1;
+            min-width: 300px;
+            padding: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .custom-prompt {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            resize: vertical;
+            margin-bottom: 20px;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+
+        .custom-prompt:focus {
+            outline: none;
+            border-color: #6e8efb;
+            box-shadow: 0 0 0 2px rgba(110, 142, 251, 0.2);
+        }
+
+        .button-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            margin: 0 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        #status {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        #status.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        #status.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        #status.info {
+            background-color: #cce5ff;
+            color: #004085;
+            border: 1px solid #b8daff;
+            display: block;
+        }
+
+        #results {
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #6e8efb;
+            white-space: pre-wrap;
+            min-height: 150px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .placeholder-text {
+            color: #888;
+            font-style: italic;
+        }
+
+        .instructions {
+            background-color: #f8f9fa;
+            border-left: 4px solid #a777e3;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .content-wrapper {
+                flex-direction: column;
+            }
+
+            .upload-section {
+                border-right: none;
+                border-bottom: 1px solid #eee;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🖼️ Image Transcription Tool</h1>
+        </div>
+
+        <div class="content-wrapper">
+            <div class="upload-section">
+                <h3>Select an Image</h3>
+                <input type="file" id="imageFile" accept="image/*">
+                <div id="imagePreview">
+                    <span class="placeholder-text">Image preview will appear here</span>
+                    <img id="previewImg" src="" alt="Preview">
+                </div>
+
+                <div class="instructions">
+                    <p><strong>Instructions:</strong></p>
+                    <ol>
+                        <li>Select an image using the file picker</li>
+                        <li>Optionally modify the transcription prompt</li>
+                        <li>Click "Transcribe Image" to extract text</li>
+                        <li>Use "Test Server Connection" to verify backend connectivity</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="content">
+                <div>
+                    <label for="customPrompt">Custom Prompt (optional):</label>
+                    <textarea id="customPrompt" class="custom-prompt" rows="4" placeholder="Extract all text from this image accurately">Extract all text from this image accurately</textarea>
+                </div>
+
+                <div class="button-container">
+                    <button id="transcribeBtn">🔍 Transcribe Image</button>
+                    <button id="testConnectionBtn">🔗 Test Server Connection</button>
+                </div>
+
+                <div id="status"></div>
+
+                <label for="results">Transcription Results:</label>
+                <div id="results" class="placeholder-text">Transcription results will appear here</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM elements
+        const imageFileInput = document.getElementById('imageFile');
+        const imagePreview = document.getElementById('imagePreview');
+        const previewImg = document.getElementById('previewImg');
+        const transcribeBtn = document.getElementById('transcribeBtn');
+        const testConnectionBtn = document.getElementById('testConnectionBtn');
+        const statusDiv = document.getElementById('status');
+        const resultsDiv = document.getElementById('results');
+
+        // Event listener for file input to show preview
+        imageFileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+
+                reader.onload = function(e) {
+                    previewImg.src = e.target.result;
+                    previewImg.style.display = 'block';
+                    imagePreview.querySelector('.placeholder-text').style.display = 'none';
+                }
+
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Function to update status message
+        function updateStatus(message, type) {
+            statusDiv.textContent = message;
+            statusDiv.className = '';
+            if (type) {
+                statusDiv.classList.add(type);
+            }
+        }
+
+        // Function to test connection (replace with actual implementation)
+        async function test_connection() {
+            updateStatus('Testing connection to server...', 'info');
+
+            // Simulate API call delay
+            await new Promise(resolve => setTimeout(resolve, 1500));
+
+            // This is a mock implementation - replace with actual fetch call
+            updateStatus('Connection test successful! Server is responding.', 'success');
+
+            // In a real implementation, you would use fetch:
+            /*
+            try {
+                const response = await fetch('your-backend-url/connection-test');
+                if (response.ok) {
+                    updateStatus('Connection test successful!', 'success');
+                } else {
+                    updateStatus('Connection test failed.', 'error');
+                }
+            } catch (error) {
+                updateStatus('Connection test failed: ' + error.message, 'error');
+            }
+            */
+        }
+
+        // Function to transcribe image (replace with actual implementation)
+        async function transcribe_image() {
+            // Check if an image is selected
+            if (!imageFileInput.files || imageFileInput.files.length === 0) {
+                updateStatus('Please select an image first.', 'error');
+                return;
+            }
+
+            updateStatus('Transcribing image... This may take a moment.', 'info');
+
+            // Get custom prompt or use default
+            const customPrompt = document.getElementById('customPrompt').value || 'Extract all text from this image accurately';
+
+            // Simulate API call delay
+            await new Promise(resolve => setTimeout(resolve, 2500));
+
+            // This is a mock implementation - replace with actual fetch call
+            const mockTranscription = "Image Transcription Results:\n\n" +
+                "This is a mock transcription. In a real implementation, this would contain text extracted from your image.\n\n" +
+                "Example extracted text:\n" +
+                "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam euismod, nisl eget aliquam ultricies, nunc nisl aliquet nunc, quis aliquam nisl nunc eu nisl.\n\n" +
+                "Generated on: " + new Date().toLocaleString();
+
+            resultsDiv.textContent = mockTranscription;
+            resultsDiv.classList.remove('placeholder-text');
+            updateStatus('Transcription completed successfully!', 'success');
+
+            // In a real implementation, you would use something like:
+            /*
+            try {
+                const formData = new FormData();
+                formData.append('image', imageFileInput.files[0]);
+                formData.append('prompt', customPrompt);
+
+                const response = await fetch('your-backend-url/transcribe', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    resultsDiv.textContent = result.transcription;
+                    resultsDiv.classList.remove('placeholder-text');
+                    updateStatus('Transcription completed successfully!', 'success');
+                } else {
+                    updateStatus('Transcription failed. Please try again.', 'error');
+                }
+            } catch (error) {
+                updateStatus('Transcription failed: ' + error.message, 'error');
+            }
+            */
+        }
+
+        // Add event listeners to buttons
+        transcribeBtn.addEventListener('click', transcribe_image);
+        testConnectionBtn.addEventListener('click', test_connection);
+    </script>
+</body>
+</html>
