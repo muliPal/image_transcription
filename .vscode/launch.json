@@ -8,7 +8,7 @@
             "type": "chrome",
             "request": "launch",
             "name": "Launch Chrome against localhost",
-            "url": "http://localhost/my_transcription/v/code/fetch.html",
+            "url": "http://localhost/my_transcription/front_end/test_2.html",
             "webRoot": "${workspaceFolder}"
         }
     ]

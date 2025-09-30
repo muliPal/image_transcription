@@ -5,17 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="fetch.css">
     <title>Savannah Transcription</title>
+    <script type="module">
+        import { upload_image } from './fetch.js';
+        window.upload_image = upload_image;
+    </script> 
 </head>
 <body>
     <div class="header">
         <h1>Savannah Transcription</h1>
     </div>
     <div class="image">
-        
+        <input type="file" id="image_input" accept="image/*" />
+        <button onclick="upload_image()">Transcribe Image</button>
+        <img id="imagei_display" alt="uploaded image" />
     </div>
     <div class="content">
         <p>This is a placeholder page for Savannah Transcription.</p>
         <p>Content will be added soon.</p>
+        <div id="result"></div>
     </div>
     <div class="footer">
         <p>Savannah Transcription system</p>

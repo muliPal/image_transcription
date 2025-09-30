@@ -1,0 +1,40 @@
+<!DOCTYPE html> 
+<html> 
+<head>     
+    <!-- Sets the title of the page shown on the browser tab -->
+    <title>Image Transcription</title> 
+</head> 
+<body>     
+    <!-- File input: lets user select an image from their computer -->
+    <input type="file" id="image_input" accept="image/*" /> 
+    
+    <!-- Button: when clicked, it calls the upload_image() function -->
+    <button onclick="upload_image()">Transcribe Image</button> 
+    
+    <!-- Empty container: transcription result will be displayed here -->
+    <div id="result"></div>     
+    
+    <script>     
+    // Define an asynchronous function to handle image upload
+    async function upload_image() {         
+        // Create a new FormData object to hold the file
+        const form_data = new FormData();  
+        
+        // Append the selected file to the FormData with the key 'file'
+        form_data.append('file', document.getElementById('image_input').files[0]);  
+        
+        // Send the FormData to the backend server at localhost:8001/transcribe
+        const response = await fetch('http://localhost:8001/transcribe', { 
+            method: 'POST',  // Use POST since we are sending data
+            body: form_data  // Attach the form data as the body
+        });  
+        
+        // Wait for the server’s response and parse it as JSON
+        const result = await response.json();  
+        
+        // Display the transcribed text inside the result <div>
+        document.getElementById('result').textContent = result.text;     
+    }     
+    </script> 
+</body> 
+</html>

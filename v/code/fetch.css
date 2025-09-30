@@ -1,7 +1,7 @@
 html{
     
-    height: 100vh;
-    width: 100vw;
+    height: 100%;
+    width: 100%;
 }
 *{
     margin: 0;
@@ -14,22 +14,22 @@ body{
         'header header'
         'image content'
         'footer footer';
-    grid-template-rows: 50%, 50%;
-    grid-template-columns: 10%, 80%, 10%;     
+    grid-template-rows: 10% 80% 10%;
+    grid-template-columns: 50% 50%; 
+      
+}
+.header, .content, .image, .footer{
+    border: 2px solid black;  
 }
 .header{
     grid-area: header;
-    background-color: aliceblue;
 }
 .content{
     grid-area: content;
-    background-color: antiquewhite;
 }
 .image{
     grid-area: image;
-    background-color: aquamarine;
 }
 .footer{
     grid-area: footer;
-    background-color: bisque;
 }
